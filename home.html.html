@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fantastic Hotel</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        header {
+            background: #0d2a4a;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 40px;
+        }
+
+        .logo {
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: orange;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+        }
+
+        nav ul li {
+            margin-left: 20px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: white;
+            font-size: 16px;
+        }
+
+        nav ul li a:hover {
+            color: orange;
+        }
+
+        
+        .hero {
+            height: 90vh;
+            background: url('rr.png') no-repeat center center/cover;
+        }
+
+    
+        .overlay {
+            background: rgba(0, 0, 0, 0.5);
+            text-align: center;
+            height: 100%;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .overlay h1 {
+            font-size: 60px;
+            color: orange;
+        }
+
+        .overlay h2 {
+            font-size: 40px;
+            margin: 10px 0;
+        }
+
+        .overlay p {
+            font-size: 24px;
+            color: orange;
+        }
+
+        .btn {
+            margin-top: 30px;
+            padding: 15px 30px;
+            background: #0d2a4a;
+            color: white;
+            text-decoration: none;
+            font-size: 18px;
+            transition: 0.3s;
+            border-radius: 5px;
+        }
+
+        .btn:hover {
+            background: orange;
+        }
+        
+/* FOOTER STYLE */
+.footer {
+  background: #1a1a1a;
+  color: #fff;
+  padding: 40px 20px 10px;
+}
+
+.footer-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.footer h3 {
+  margin-bottom: 15px;
+  color: #f4b400;
+}
+
+.footer p, .footer a {
+  font-size: 14px;
+  color: #ccc;
+  text-decoration: none;
+}
+
+.footer a:hover {
+  color: #fff;
+}
+
+/* Social Icons */
+.social-icons a {
+  display: inline-block;
+  margin-right: 10px;
+  font-size: 18px;
+}
+
+/* Bottom bar */
+.footer-bottom {
+  text-align: center;
+  border-top: 1px solid #333;
+  margin-top: 20px;
+  padding-top: 10px;
+  font-size: 13px;
+  color: #aaa;
+}
+
+/* Responsive */
+@media(max-width: 600px){
+  .footer {
+    text-align: center;
+  }
+}
+</style>
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">FANTASTIC <span>HOTEL MANAGEMENT SYSTEM</span></div><br><br><br>&nbsp;
+        <nav><br><br><br>
+    <ul>
+        <li><a href="home.html.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="room.html">Room</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="reservation2.html">Reservation</a></li>
+    </ul>
+</nav>
+    </header>
+    <section class="hero">
+        <div class="overlay">
+            <h1>FANTASTIC HOTEL</h1>
+            <h2>We are here for you</h2>
+            <p>Welcome to our hotel</p>
+            <a href="mission1.html" class="btn">LEARN MORE</a>
+            <a href="reservation2.html" class="btn">Start now</a>
+            
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-container">
+
+    <!-- About -->
+    <div>
+      <h3>Fantastic Hotel</h3>
+      <p>Providing luxury rooms and excellent service for your comfort and relaxation. Your satisfaction is our priority.</p>
+    </div>
+
+    <!-- Quick Links -->
+    <div>
+      <h3>Quick Links</h3>
+      <p><a href="#">Home</a></p>
+      <p><a href="#">Rooms</a></p>
+      <p><a href="#">Bookings</a></p>
+      <p><a href="#">Contact</a></p>
+    </div>
+
+    <!-- Contact -->
+    <div>
+      <h3>Contact Us</h3>
+      <p>Email: info@fantastichotel.com</p>
+      <p>Phone: +250 796674508</p>
+      <p>Kigali, Rwanda</p>
+    </div>
+
+    <!-- Social -->
+    <div>
+      <h3>Follow Us</h3>
+      <div class="social-icons">
+        <a href="https//:location.com">🌐</a>
+        <a href="#">📘</a>
+        <a href="https://www.bing.com/search?pglt=43&q=twitter&cvid=e3b4b79cb3ba466989c6b0af09dd6181&gs_lcrp=EgRlZGdlKgYIABBFGDkyBggAEEUYOdIBCDQ1MzZqMGo3qAIAsAIA&FORM=ANSPA1&PC=U531">🐦</a>
+        <a href="#">📸</a>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    &copy; 2026 Fantastic Hotel Management System | All Rights Reserved
+  </div>
+</footer>
+        </div>
+    </section>
+</body>
+</html>

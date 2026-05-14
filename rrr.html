@@ -1,0 +1,210 @@
+const express = require("express");
+const axios = require("axios");
+const app = express();
+
+app.use(express.json());
+
+// =======================
+// MTN MOMO CONFIG (SANDBOX)
+// =======================
+const API_USER = "YOUR_API_USER";
+const API_KEY = "YOUR_API_KEY";
+const SUBSCRIPTION_KEY = "YOUR_SUBSCRIPTION_KEY";
+const BASE_URL = "https://sandbox.momodeveloper.mtn.com";
+
+let accessToken = "";
+
+// =======================
+// GET TOKEN
+// =======================
+async function getToken() {
+    const res = await axios.post(
+        `${BASE_URL}/collection/token/`,
+        {},
+        {
+            headers: {
+                "Ocp-Apim-Subscription-Key": SUBSCRIPTION_KEY,
+                "Authorization":
+                    "Basic " +
+                    Buffer.from(API_USER + ":" + API_KEY).toString("base64")
+            }
+        }
+    );
+
+    accessToken = res.data.access_token;
+}
+
+// =======================
+// PAY (MTN MOMO)
+// =======================
+app.post("/pay", async (req, res) => {
+    const { phone, amount } = req.body;
+
+    await getToken();
+
+    try {
+        await axios.post(
+            `${BASE_URL}/collection/v1_0/requesttopay`,
+            {
+                amount: amount,
+                currency: "RWF",
+                externalId: Date.now().toString(),
+                payer: {
+                    partyIdType: "MSISDN",
+                    partyId: phone
+                },
+                payerMessage: "Hotel Deposit",
+                payeeNote: "Fantastic Hotel Booking"
+            },
+            {
+                headers: {
+                    Authorization: "Bearer " + accessToken,
+                    "X-Reference-Id": Date.now().toString(),
+                    "Content-Type": "application/json",
+                    "Ocp-Apim-Subscription-Key": SUBSCRIPTION_KEY
+                }
+            }
+        );
+
+        res.json({ success: true });
+    } catch (err) {
+        res.json({ success: false, error: err.message });
+    }
+});
+
+// =======================
+// FRONTEND (LOGIN + BOOK + DEPOSIT)
+// =======================
+app.get("/", (req, res) => {
+    res.send(`
+<!DOCTYPE html>
+<html>
+<head>
+<title>Fantastic Hotel</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: linear-gradient(to right, #141e30, #243b55);
+    color: white;
+    text-align: center;
+}
+
+.box {
+    background: white;
+    color: black;
+    width: 350px;
+    margin: 50px auto;
+    padding: 20px;
+    border-radius: 12px;
+}
+
+input, button {
+    width: 90%;
+    padding: 10px;
+    margin: 8px 0;
+}
+
+button {
+    background: green;
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+.hidden { display: none; }
+</style>
+
+</head>
+
+<body>
+
+<div class="box">
+
+<h2>🏨 Fantastic Hotel</h2>
+
+<!-- BOOK NOW -->
+<div id="book">
+<h3>Book Now</h3>
+<input id="phone" placeholder="Enter phone number">
+<button onclick="goLogin()">Continue</button>
+</div>
+
+<!-- LOGIN / CREATE -->
+<div id="login" class="hidden">
+<h3>Create / Login</h3>
+<input id="pin" placeholder="4-digit PIN">
+<button onclick="login()">Enter</button>
+</div>
+
+<!-- DASHBOARD -->
+<div id="dash" class="hidden">
+<h3>Welcome</h3>
+<button onclick="showDeposit()">Deposit</button>
+</div>
+
+<!-- DEPOSIT -->
+<div id="deposit" class="hidden">
+<h3>Deposit Money</h3>
+<input id="amount" placeholder="Enter amount (RWF)">
+<button onclick="pay()">Deposit Now</button>
+</div>
+
+</div>
+
+<script>
+
+let phone = "";
+
+// BOOK → LOGIN
+function goLogin(){
+    phone = document.getElementById("phone").value;
+    document.getElementById("book").classList.add("hidden");
+    document.getElementById("login").classList.remove("hidden");
+}
+
+// LOGIN
+function login(){
+    let pin = document.getElementById("pin").value;
+
+    if(pin.length === 4){
+        document.getElementById("login").classList.add("hidden");
+        document.getElementById("dash").classList.remove("hidden");
+    } else {
+        alert("PIN must be 4 digits");
+    }
+}
+
+// SHOW DEPOSIT
+function showDeposit(){
+    document.getElementById("dash").classList.add("hidden");
+    document.getElementById("deposit").classList.remove("hidden");
+}
+
+// MTN MOMO PAYMENT
+function pay(){
+    let amount = document.getElementById("amount").value;
+
+    fetch("/pay", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+            phone: phone,
+            amount: amount
+        })
+    })
+    .then(res => res.json())
+    .then(data => {
+        if(data.success){
+            alert("Check your phone for MTN MoMo approval");
+        } else {
+            alert("Payment failed: " + data.error);
+        }
+    });
+}
+
+</script>
+
+</body>
+</html>

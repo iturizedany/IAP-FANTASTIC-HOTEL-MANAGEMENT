@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Reservation</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background: #e6e6e6;
+}
+
+header {
+    background: #0d2b57;
+    color: white;
+    padding: 15px;
+}
+header h1 {
+    margin: 0;
+    color: orange;
+    display: inline;
+}
+nav {
+    margin-top: 10px;
+}
+nav a {
+    color: white;
+    margin: 0 15px;
+    text-decoration: none;
+}
+
+h2 {
+    margin-left: 20px;
+}
+
+.container {
+    display: flex;
+    justify-content: space-around;
+    margin: 20px;
+}
+.box {
+    background: #dcdcdc;
+    border: 3px solid #0d2b57;
+    border-radius: 25px;
+    padding: 20px;
+    width: 40%;
+}
+
+.box h3 {
+    background: #0d2b57;
+    color: white;
+    padding: 10px;
+    border-radius: 20px;
+    margin-top: -40px;
+    width: fit-content;
+}
+
+label {
+    display: block;
+    margin-top: 10px;
+}
+
+input, select {
+    width: 90%;
+    padding: 5px;
+    margin-top: 5px;
+    border: 2px solid black;
+}
+.radio-group {
+    margin-top: 5px;
+}
+
+.footer {
+    margin: 20px;
+}
+
+.{
+    background: #0d2b57;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 20px;
+    cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>FANTASTIC HOTEL MANAGEMENT SYSTEM</h1>
+    <nav>
+        <a href="home.html.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="Room.html">Room</a>
+        <a href="contact.html">Contact us</a>
+        <a href="reservation2.html">Reservation</a>
+    </nav>
+</header>
+
+<h2>RESERVATION</h2>
+
+<div class="container">
+    <div class="box">
+        <h3>PERSONAL INFORMATION</h3>
+
+        <label>Title</label>
+        <select>
+            <option>Mr</option>
+            <option>Dr</option>
+            <option>Mrs</option>
+            <option>Ms</option>
+            <option>Prof</option>
+        </select>
+
+        <label>First Name</label>
+        <input type="text">
+
+        <label>Last Name</label>
+        <input type="text">
+
+        <label>Email</label>
+        <input type="email">
+
+        <label>Nationality</label>
+        <div class="radio-group">
+            <input type="radio" name="nat"> Rwanda
+            <input type="radio" name="nat"> Not Rwanda
+        </div>
+
+        <label>Passport country</label>
+        <select>
+            <option>Rwanda</option>
+            <option>Burundi</option>
+            <option>Kenya</option>
+            <option>Tanzania</option>
+             <option>Uganda</option> 
+             <option>Eypt</option>
+              <option>Azia</option>
+               <option>Zimbabwe</option>
+                <option>Amerca</option>
+                 <option>Show onother country</option>
+        </select>
+
+        <label>Phone number</label>
+        <input type="number">
+    </div>
+    <div class="box">
+        <h3>RESERVATION INFORMATION</h3>
+
+        <label>Type of Room</label>
+        <select>
+            <option>Single Room</option>
+            <option>Double Room</option>
+            <option>Twin Room</option>
+            <option>Triple Room</option>
+            <option>Suite</option>
+            <option>Family Room</option>
+            <option>Deluxe Room</option>
+        </select>
+
+        <label>Bedding Type</label>
+        <select>
+            <option>Single Bed→</option>
+            <option>Double Bed→</option>
+            <option>Twin Beds →</option>
+            <option>Queen Bed →</option>
+            <option>King Bed→</option>
+            <option>Bunk Beds →</option>
+            <option></option>
+        </select>
+
+        <label>No of Rooms</label>
+        <input type="number">
+
+        <label>Meal Type</label>
+        <select>
+            <option>Room Only (RO)</option>
+            <option>Bed & Breakfast (B&B)</option>
+            <option>Half Board (HB)</option>
+            <option>Full Board (FB) →</option>
+            <option>All Inclusive (AI)</option>
+            <option>Vegetarian Meal</option>
+            <option>Vegan Meal</option>
+            <option>Halal Meal</option>
+
+        </select>
+
+        <label>Check-In</label>
+        <input type="date">
+
+        <label>Check-Out</label>
+        <input type="date">
+    </div>
+
+</div>
+
+<div class="footer">
+    <label>Payment mode</label>
+    <select style="width: 300px;">
+        <option>Credit card</option>
+        <option>Debit card</option>
+        <option>Mobile money</option>
+        <option>Bank transfer</option>
+        <option>Online payment</option>
+    </select>
+</div>
+    <a href="book.html"button>
+        <button>SUBMIT</button></a>
+</body>
+</html>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fantastic Hotel</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+.header {
+    background: #0b1f3a;
+    color: white;
+    padding: 15px;
+    text-align: center;
+    font-weight: bold;
+    font-size: 22px;
+}
+.header span {
+    color: orange;
+}
+.navbar {
+    background: #0b1f3a;
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    padding: 10px;
+}
+.navbar a {
+    color: white;
+    text-decoration: none;
+}
+.navbar a:hover {
+    color: orange;
+}
+.about {
+    background: #d9d9d9;
+    text-align: center;
+    padding: 20px;
+}
+.about h1 {
+    font-size: 34px;
+    margin-bottom: 10px;
+}
+.about p {
+    max-width: 700px;
+    margin: auto;
+    line-height: 1.6;
+}
+.services-title {
+    margin-top: 20px;
+    font-weight: bold;
+    color: white;
+}
+
+.services {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 20px;
+    flex-wrap: wrap;
+}
+
+.box {
+    width: 40%;
+    text-align: left;
+}
+
+.box h3 {
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.box ul {
+    list-style: none;
+}
+
+.box li {
+    margin: 10px 0;
+    font-size: 16px;
+}
+.box li::before {
+    content: "✔ ";
+    color: orange;
+    font-weight: bold;
+}
+
+.images {
+    display: flex;
+    margin-top: 10px;
+}
+.images img {
+    width: 130%;
+    height: 300px;
+    object-fit: cover;
+}
+</style>
+
+</head>
+<body>
+
+<div class="header">
+    FANTASTIC <span>HOTEL MANAGEMENT SYSTEM</span>
+</div>
+
+<div class="navbar">
+    <a href="home.html.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="Room.html">Room</a>
+    <a href="contact.html">Contact us</a>
+    <a href="reservation2.html">Reservation</a>
+</div>
+
+<div class="about">
+    <h1>About us</h1>
+
+    <p>
+        “My Hotel, Rooms, Delicious breakfast, foods and beverages pool,
+        for themselves and show my guest everything he needs to know.”
+    </p>
+
+    <div class="services-title">Our services</div>
+
+    <div class="services">
+        <div class="box">
+            <h3>24 Hours Restaurant</h3>
+            <ul>
+                <li>24 hours room service</li>
+                <li>24-hour Concierge service</li>
+            </ul>
+        </div>
+
+        <div class="box">
+            <h3>Stay First, Pay After!</h3>
+            <ul>
+                <li>Decorated room</li>
+                <li>proper air conditioned</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<div class="images">
+    <img src="66.png">
+
+</div>
+
+</body>
+</html>

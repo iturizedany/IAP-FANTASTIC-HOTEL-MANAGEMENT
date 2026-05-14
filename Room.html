@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rooms And Rate</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+.header{
+    background:#0b1f3a;
+    color:white;
+    padding:15px;
+    text-align:center;
+    font-size:22px;
+    font-weight:bold;
+}
+.header span{
+    color:orange;
+}
+.navbar{
+    background:#0b1f3a;
+    display:flex;
+    justify-content:center;
+    gap:35px;
+    padding:10px;
+}
+.navbar a{
+    color:white;
+    text-decoration:none;
+}
+.navbar a:hover{
+    color:orange;
+}
+.title{
+    background:#ddd;
+    text-align:center;
+    font-size:40px;
+    font-weight:bold;
+    padding:20px;
+}
+.rooms{
+    display:flex;
+    justify-content:space-around;
+    padding:30px;
+    background:#eee;
+    flex-wrap:wrap;
+}
+
+.room{
+    width:30%;
+    text-align:center;
+}
+.room img{
+    width:100%;
+    height:180px;
+    object-fit:cover;
+}
+.room-name{
+    background:#0b1f3a;
+    color:white;
+    padding:10px;
+    font-weight:bold;
+    margin-top:-5px;
+}
+
+.stars{
+    font-size:28px;
+    margin:10px 0;
+    letter-spacing:5px;
+}
+.price{
+    font-size:28px;
+    font-weight:bold;
+}
+
+.price span{
+    color:red;
+}
+
+.btn{
+    background:orange;
+    border:none;
+    padding:10px 15px;
+    margin-left:10px;
+    cursor:pointer;
+    font-weight:bold;
+}
+.btn:hover{
+    background:#ff9900;
+}
+@media(max-width:768px){
+    .room{
+        width:100%;
+        margin-bottom:20px;
+    }
+}
+</style>
+
+</head>
+<body>
+
+<div class="header">
+    FANTASTIC <span>HOTEL MANAGEMENT SYSTEM</span>
+</div>
+
+<div class="navbar">
+    <a href="home.html.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="Room.html">Room</a>
+    <a href="contact.html">Contact us</a>
+    <a href="reservation2.html">Reservation</a>
+</div>
+
+<div class="title">Rooms And Rate</div>
+
+<div class="rooms">
+
+    <!-- ROOM 1 -->
+    <div class="room">
+        <img src="11.png">
+        <div class="room-name">Deluxe Room</div>
+        <div class="stars">★★★★☆</div>
+        <div class="price"><span>$</span>300 
+            <a href="feedback.html"button class="btn">Book Now</button></a>
+        </div>
+    </div>
+
+    <!-- ROOM 2 -->
+    <div class="room">
+        <img src="66.png">
+        <div class="room-name">Deluxe Room</div>
+        <div class="stars">★★★★☆</div>
+        <div class="price"><span>$</span>250 
+           <a href="feedback.html"button class="btn">Book Now</button></a>
+        </div>
+    </div>
+
+    <!-- ROOM 3 -->
+    <div class="room">
+        <img src="i2.png">
+        <div class="room-name">Deluxe Room</div>
+        <div class="stars">★★★★☆</div>
+        <div class="price"><span>$</span>200 
+          <a href="feedback.html"button class="btn">Book Now</button></a>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>

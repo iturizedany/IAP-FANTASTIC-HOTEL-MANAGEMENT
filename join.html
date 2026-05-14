@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Hotel Chat</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #eef2f3;
+}
+
+/* Center screens */
+.screen {
+    display: none;
+    height: 100vh;
+    justify-content: center;
+    align-items: center;
+}
+
+.active {
+    display: flex;
+}
+
+/* Card */
+.card {
+    background: #fff;
+    padding: 30px;
+    border-radius: 12px;
+    text-align: center;
+    width: 320px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+button {
+    padding: 10px 20px;
+    border: none;
+    background: #4facfe;
+    color: white;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #007bff;
+}
+
+input {
+    width: 90%;
+    padding: 10px;
+    margin-top: 10px;
+}
+
+/* Chat UI */
+.chat-container {
+    display: flex;
+    height: 100vh;
+}
+
+.users {
+    width: 30%;
+    background: #2c3e50;
+    color: white;
+    padding: 15px;
+}
+
+.users h3 {
+    margin-top: 0;
+}
+
+.user {
+    padding: 8px;
+    border-bottom: 1px solid #674be4;
+}
+
+.chat {
+    width: 70%;
+    display: flex;
+    flex-direction: column;
+}
+
+.messages {
+    flex: 1;
+    padding: 10px;
+    overflow-y: auto;
+}
+
+.input-box {
+    display: flex;
+    padding: 10px;
+    background: #ddd;
+}
+
+.input-box input {
+    flex: 1;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- JOIN SCREEN -->
+<div class="screen active" id="joinScreen">
+    <div class="card">
+        <h2>Join Chat</h2>
+        <p>Welcome to Fantastic Hotel Chat</p>
+        <button onclick="goToLogin()">Join your friend</button>
+    </div>
+</div>
+
+<!-- LOGIN SCREEN -->
+<div class="screen" id="loginScreen">
+    <div class="card">
+        <h2>Login</h2>
+        <p>Use your email</p>
+        <input type="email" id="email" placeholder="Enter email">
+        <br><br>
+        <button onclick="login()">Login</button>
+    </div>
+</div>
+
+<!-- CHAT SCREEN -->
+<div class="screen" id="chatScreen">
+    <div class="chat-container">
+
+        <!-- USERS -->
+        <div class="users">
+            <h3>Online Users</h3>
+            <div class="user">YOU</div>
+                <a href="home.html.html"label for="Logout">Logout</a>
+            <div class="user">Mubi fred</div>
+            <div class="user">ni Leonce</div>
+            <div class="user">Dany</div>
+            <div class="user">Grolia</div>
+            <div class="user">Jaque</div>
+            <div class="user">merry</div>
+        </div>
+
+        <!-- CHAT -->
+        <div class="chat">
+            <div class="messages" id="messages">
+                <p><b>System:</b> Welcome to the hotel chat 🎉</p>
+            </div>
+
+            <div class="input-box">
+                <input type="text" id="msg" placeholder="Type message...">
+                <button onclick="sendMsg()">Send</button>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+function goToLogin() {
+    document.getElementById("joinScreen").classList.remove("active");
+    document.getElementById("loginScreen").classList.add("active");
+}
+
+function login() {
+    let email = document.getElementById("email").value;
+
+    if(email === "") {
+        alert("Enter your email");
+        return;
+    }
+
+    document.getElementById("loginScreen").classList.remove("active");
+    document.getElementById("chatScreen").classList.add("active");
+}
+
+function sendMsg() {
+    let msg = document.getElementById("msg").value;
+    let box = document.getElementById("messages");
+
+    if(msg !== "") {
+        box.innerHTML += "<p><b>You:</b> " + msg + "</p>";
+        document.getElementById("msg").value = "";
+    }
+}
+</script>
+
+</body>
+</html>
